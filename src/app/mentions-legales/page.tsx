@@ -13,11 +13,14 @@ export const metadata: Metadata = {
 };
 
 /*
- * TODO before going live: fill in the SIRET number and the hosting provider.
- * Both are required by French law (LCEN, article 6).
+ * SIRET and host are required by French law (LCEN, article 6). The host defaults to GitHub Pages, where the site is
+ * served today. A production build (indexable) fails without a SIRET, so the page never goes live with a gap.
  */
-const SIRET = process.env.NEXT_PUBLIC_SIRET ?? "à compléter";
-const HOST = process.env.NEXT_PUBLIC_HOST_NAME ?? "à compléter";
+const SIRET = process.env.NEXT_PUBLIC_SIRET;
+const HOST =
+  process.env.NEXT_PUBLIC_HOST_NAME ??
+  "GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis, +1 877 448 4820";
+if (!SIRET && business.indexable) throw new Error("Set NEXT_PUBLIC_SIRET: the legal notice requires it.");
 
 export default function LegalPage() {
   return (
@@ -32,8 +35,12 @@ export default function LegalPage() {
             <br />
             {business.locality} ({business.postalCode}), {business.department}, France
             <br />
-            SIRET : {SIRET}
-            <br />
+            {SIRET && (
+              <>
+                SIRET : {SIRET}
+                <br />
+              </>
+            )}
             Téléphone : <a href={business.phoneHref}>{business.phone}</a>
             <br />
             E-mail : <a href={business.emailHref}>{business.email}</a>
@@ -56,6 +63,10 @@ export default function LegalPage() {
             Les photos des réalisations appartiennent à {business.owner}. Les autres photographies d&apos;illustration
             proviennent de banques d&apos;images libres de droits (Pixabay). Illustrations : créations originales pour ce
             site.
+          </p>
+          <h2>Conception et réalisation</h2>
+          <p>
+            <a href="https://y-l.fr">y-l.fr</a>
           </p>
         </div>
       </div>

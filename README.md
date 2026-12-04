@@ -23,8 +23,8 @@ npx eslint .    # lint
 | Variable | Rôle |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Domaine définitif (URL canoniques, sitemap, données structurées). |
-| `NEXT_PUBLIC_SIRET` | Numéro SIRET affiché dans les mentions légales. |
-| `NEXT_PUBLIC_HOST_NAME` | Hébergeur affiché dans les mentions légales. |
+| `NEXT_PUBLIC_SIRET` | Numéro SIRET des mentions légales. Obligatoire pour un build indexable (le build échoue sinon). |
+| `NEXT_PUBLIC_HOST_NAME` | Hébergeur des mentions légales (par défaut GitHub Pages). |
 
 ## Contenu
 

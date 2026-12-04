@@ -96,6 +96,9 @@ export function SiteFooter() {
             <Link href="/mentions-legales" className="hover:underline">
               Mentions légales
             </Link>
+            <span>
+              Site : <a href="https://y-l.fr" rel="nofollow" className="hover:underline">y-l.fr</a>
+            </span>
           </p>
         </div>
       </div>
